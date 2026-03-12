@@ -1,0 +1,8 @@
+| SL NO. | COMPONENTS OR PARTS USED | MECHANISM / WORKING PRINCIPLE IDENTIFIED | LINKS |
+| :--| :------------------------: | :------------------------------------: | :----:|
+|1| (Electronics) Microcontroller (e.g., Arduino Uno/Nano) | Digital Logic Control: Processes sensor data and triggers the electromagnetic coil at the precise moment to maintain swing. |[Arduino Reference](https://www.arduino.cc/)|
+|2| (Electronics) IR Sensor / Hall Effect Sensor | Position Feedback: Detects the pendulum's position (using light interruption or magnetic fields) to calculate the period.|[IR Sensor Guide](https://components101.com/sensors/ir-sensor-module)|
+|3| (Electronics) Electromagnetic Coil / Solenoid | Electromagnetism: Converts electrical energy into a magnetic pulse to provide a "kick" to the pendulum, overcoming friction.| [Solenoid Basics](https://www.google.com/search?q=https://www.electrical4u.com/solenoid-coil/)|
+|4| (Mechanical) Pendulum Rod & Bob | Simple Harmonic Motion: The physical oscillator that determines the time interval based on its length (L) and gravity (g). | [Harmonic Motion](https://www.physicsclassroom.com/class/waves/Lesson-0/Pendulum-Motion)|
+|5| (Mechanical) Pivot / Low-Friction Bearing |Rotational Kinematics: Reduces energy loss due to friction, ensuring the pendulum swings longer with minimal power. | [Bearing Types](https://www.skf.com/in/products/rolling-bearings)|
+|6| (Electronics) RTC Module (e.g., DS3231)|Timekeeping Reference: Keeps accurate real-world time to calibrate the pendulum’s mechanical frequency. |[RTC DS3231 Datasheet](https://www.google.com/search?q=https://www.maximintegrated.com/en/products/analog/real-time-clocks/DS3231.html)|
