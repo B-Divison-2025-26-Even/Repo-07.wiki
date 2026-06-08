@@ -1,31 +1,24 @@
-# Pendulum Clock Automation
-
-## 🎯 Flowchart 
+## Pinwheel Flowchart
 
 ```mermaid
 flowchart TD
+    A[START] --> B[Power Supply ON]
+    B --> C[Initialize ESP8266 / ESP32]
+    C --> D[Connect to WIFI Network]
+    D --> E[Synchronize Time using NTP Server]
+    E --> F[Read Current Time]
 
-%% Nodes
-A([START]):::start --> B[Initialize System<br>Sensor , Stepper]:::process
-B --> C[Clock Running Mode<br>Weight falling + Escapement Ticking]:::process
-C --> D[Read Sensor<br>Distance of weight]:::process
-D --> E{Is Weight Low?<br>Distance < Threshold}:::decision
+    %% Mechanical Path
+    F --> G[Drive Servo / Stepper Motor]
+    G --> H[Rotate Spur Gear Train]
+    H --> I[Rotate Pinwheel - Escape mechanism]
+    I --> J[Escapement Controls Motion]
+    J --> K[Pinwheel Escapement Gives Periodic Impulse to Anchor]
+    K --> L[Anchor Oscillates]
+    L --> M[Update Time]
+    M --> N[Pendulum Oscillates]
+    N --> O[Display Time - LCD]
 
-E -- ❌ NO --> C
-E -- ✅ YES --> F[Activate Stepper<br>Release Pawl]:::action
-F --> G[Move Pawl<br>Lift Weight  via Gear train]:::action
-G --> H{Has Weight Reached top position}:::decision
-
-H -- ❌ NO --> G
-H -- ✅ YES --> I[Stop Stepper Motor<br>Disengage Pawl]:::stop
-I --> J[Update Display<br>Time/Power level/Status]:::action
-J --> K[Return to Clock Mode]:::process
-K-->C
-
-%% Styles (Colors)
-classDef start fill:#00ffcc,stroke:#000,stroke-width:2px;
-classDef process fill:#66ccff,stroke:#000,stroke-width:2px;
-classDef decision fill:#ffcc00,stroke:#000,stroke-width:2px;
-classDef action fill:#ff9966,stroke:#000,stroke-width:2px;
-classDef stop fill:#ff6666,stroke:#000,stroke-width:2px; 
-classDef decision fill:#ffcc00,stroke:#000,stroke-width:2px;
+    O --> P{Power Available?}
+    P -- NO --> Q[STOP]
+    P -- YES --> F
